@@ -1,0 +1,122 @@
+PUMP FLOW RATE TEST CASES (SIMPLIFIED)
+====================================
+
+Available Parameters:
+- Time (seconds)
+- Volume (ml)
+- Hose Length (3ft fixed)
+- Pump Power (5V fixed)
+- Elevation (90 degrees fixed)
+
+Test Case 1: Basic Flow Rate Measurement
+---------------------------------------
+Setup:
+- Clean, empty container
+- Stopwatch
+- 100ml measuring cylinder
+- 3ft hose length
+- 5V power supply
+- 90-degree elevation
+
+Procedure:
+1. Place empty measuring cylinder
+2. Start pump and timer simultaneously
+3. Collect water for exactly 10 seconds
+4. Stop pump and timer
+5. Record volume in ml
+6. Calculate flow rate: Volume/Time
+
+Expected Results:
+- Record volume in ml
+- Calculate ml/s
+- Note any fluctuations
+
+Test Case 2: Multiple Duration Tests
+----------------------------------
+Setup: Same as Test Case 1
+
+Procedure:
+1. Run 5-second test
+2. Run 10-second test
+3. Run 15-second test
+4. Run 20-second test
+5. Run 30-second test
+
+Purpose:
+- Verify consistency across different durations
+- Identify any startup/settling effects
+- Calculate average flow rate
+
+Test Case 3: Volume Collection Test
+--------------------------------
+Setup: Same as Test Case 1
+
+Procedure:
+1. Run test until 50ml collected
+2. Run test until 100ml collected
+3. Run test until 150ml collected
+4. Run test until 200ml collected
+
+For each volume:
+- Record time taken
+- Calculate flow rate
+- Note any changes in flow rate
+
+Purpose:
+- Verify consistency across different volumes
+- Identify any volume-dependent effects
+
+Test Case 4: Long Duration Test
+-----------------------------
+Setup: Same as Test Case 1
+
+Procedure:
+1. Run pump for 5 minutes
+2. Record volume every 30 seconds
+3. Calculate flow rate for each interval
+
+Purpose:
+- Check for consistency over time
+- Identify any degradation
+- Verify pump stability
+
+Test Case 5: Comprehensive Test
+-----------------------------
+Setup: Same as Test Case 1
+
+Procedure:
+1. Run 3 consecutive 10-second tests
+2. Calculate average flow rate
+3. Calculate standard deviation
+
+Purpose:
+- Establish final, accurate flow rate
+- Verify repeatability
+
+Data Collection Template
+======================
+Test Case: [Number]
+Date: [Date]
+Time: [Time]
+Duration: [s]
+Volume: [ml]
+Flow Rate: [ml/s]
+Notes: [Any observations]
+
+Final Flow Rate Calculation
+=========================
+1. Average of all valid test results
+2. Standard deviation
+3. Recommended flow rate for programming
+
+Notes:
+- Perform tests in a controlled environment
+- Allow pump to rest between tests
+- Clean and dry equipment between tests
+- Take multiple measurements for each test
+- Document any anomalies or special conditions
+
+Fixed Parameters:
+- Hose Length: 3ft
+- Pump Power: 5V
+- Elevation: 90 degrees 

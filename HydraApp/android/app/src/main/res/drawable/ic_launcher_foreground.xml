@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <group android:scaleX="0.8"
+           android:scaleY="0.8"
+           android:pivotX="54"
+           android:pivotY="54">
+        
+        <!-- Leaf icon path (Material Design leaf icon) -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22.45C7.66,17.59 10,14.09 17,12.81C24,11.53 28.5,15.25 28.5,15.25C28.5,15.25 24,8.53 17,8Z"
+            android:translateX="25"
+            android:translateY="35"/>
+        
+        <!-- Water drop icon path (Material Design water icon) -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,2C13.09,2.04 14.19,2.4 15.07,3.05L16.5,4.18C17.5,5 18,6.18 18,7.5C18,9.43 16.43,11 14.5,11C12.57,11 11,9.43 11,7.5C11,6.18 11.5,5 12.5,4.18L13.93,3.05C13.19,2.4 12.09,2.04 12,2M12,4.5C11.5,5 11,5.67 11,7.5C11,8.33 11.67,9 12.5,9C13.33,9 14,8.33 14,7.5C14,5.67 13.5,5 13,4.5C12.67,4.17 12.33,4.17 12,4.5Z"
+            android:translateX="45"
+            android:translateY="35"/>
+    </group>
+</vector>

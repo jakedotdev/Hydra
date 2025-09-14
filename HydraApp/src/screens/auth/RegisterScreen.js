@@ -137,7 +137,7 @@ const RegisterScreen = ({ navigation }) => {
       // Navigate directly to main app
       navigation.reset({
         index: 0,
-        routes: [{ name: 'MainTabs' }],
+        routes: [{ name: 'Main' }],
       });
     } catch (error) {
       setError(getErrorMessage(error));

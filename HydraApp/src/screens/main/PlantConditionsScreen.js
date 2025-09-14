@@ -14,9 +14,12 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, SIZES, FONTS, SHADOWS } from '../../constants/theme';
 import Button from '../../components/Button';
+import { addPlant } from '../../services/databaseService';
+import { useAuth } from '../../context/AuthContext';
 
 const PlantConditionsScreen = ({ route, navigation }) => {
-  const { plantData, onSave } = route.params;
+  const { plantData, isNewPlant } = route.params;
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const [conditions, setConditions] = useState(
@@ -75,11 +78,35 @@ const PlantConditionsScreen = ({ route, navigation }) => {
         imageBase64: plantData.imageBase64 || null,
       };
       console.log('Updated plant data:', updatedPlantData);
-      await onSave(updatedPlantData);
-      navigation.goBack();
+      
+      if (isNewPlant) {
+        // Save new plant
+        if (!user) {
+          Alert.alert('Error', 'You must be logged in to add a plant');
+          return;
+        }
+        
+        await addPlant(user.uid, updatedPlantData);
+        Alert.alert(
+          'Success',
+          'Plant added successfully!',
+          [
+            {
+              text: 'OK',
+              onPress: () => navigation.navigate('Main', { 
+                screen: 'MainTabs', 
+                params: { screen: 'Home' } 
+              }),
+            },
+          ]
+        );
+      } else {
+        // This would be for editing existing plants - implement if needed
+        navigation.goBack();
+      }
     } catch (error) {
       console.error('Error saving conditions:', error);
-      Alert.alert('Error', 'Failed to save conditions');
+      Alert.alert('Error', 'Failed to save plant');
     } finally {
       setLoading(false);
     }

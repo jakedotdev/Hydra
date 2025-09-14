@@ -126,36 +126,10 @@ const AddPlantScreen = ({ navigation }) => {
     // Navigate to conditions setup screen
     navigation.navigate('PlantConditions', {
       plantData,
-      onSave: handleSavePlant,
+      isNewPlant: true, // Flag to indicate this is a new plant
     });
   };
 
-  const handleSavePlant = async (finalPlantData) => {
-    if (!user) {
-      Alert.alert('Error', 'You must be logged in to add a plant');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await addPlant(user.uid, finalPlantData);
-      Alert.alert(
-        'Success',
-        'Plant added successfully!',
-        [
-          {
-            text: 'OK',
-            onPress: () => navigation.navigate('MainTabs', { screen: 'Home' }),
-          },
-        ]
-      );
-    } catch (error) {
-      console.error('Error adding plant:', error);
-      Alert.alert('Error', 'Failed to add plant. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const getSelectedPotName = () => {
     const selectedPot = availablePots.find(pot => pot.id === plantData.potId);

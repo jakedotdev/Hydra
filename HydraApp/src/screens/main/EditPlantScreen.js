@@ -216,7 +216,10 @@ const EditPlantScreen = ({ route, navigation }) => {
                 [
                   {
                     text: 'OK',
-                    onPress: () => navigation.navigate('MainTabs', { screen: 'Home' }),
+                    onPress: () => navigation.navigate('Main', { 
+                      screen: 'MainTabs', 
+                      params: { screen: 'Home' } 
+                    }),
                   },
                 ]
               );

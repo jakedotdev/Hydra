@@ -507,9 +507,12 @@ const HomeScreen = ({ navigation }) => {
   );
 
   const handleProfilePress = () => {
-    // Navigate to the Profile tab through MainTabs
-    navigation.navigate('MainTabs', {
-      screen: 'Profile'
+    // Navigate to the Profile tab through Main
+    navigation.navigate('Main', {
+      screen: 'MainTabs',
+      params: {
+        screen: 'Profile'
+      }
     });
   };
 

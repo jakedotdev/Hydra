@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import SplashScreen from './src/screens/SplashScreen';
 import LoadingScreen from './src/screens/LoadingScreen';
+import useActivityTracker from './src/hooks/useActivityTracker';
 // import LoginScreen from './src/screens/auth/LoginScreen'; // No longer needed
 // import RegisterScreen from './src/screens/auth/RegisterScreen'; // No longer needed
 // import ForgotPasswordScreen from './src/screens/auth/ForgotPasswordScreen'; // No longer needed
@@ -44,6 +45,9 @@ const navigationTheme = {
 const AppContent = () => {
   const { user, loading } = useAuth();
   const [isSplashComplete, setIsSplashComplete] = useState(false);
+  
+  // Track user activity when logged in
+  useActivityTracker();
   
   console.log('AppContent rendering - isSplashComplete:', isSplashComplete);
   console.log('AppContent rendering - auth loading:', loading);

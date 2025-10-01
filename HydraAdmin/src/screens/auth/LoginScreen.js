@@ -25,7 +25,7 @@ const LoginScreen = ({ navigation }) => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { signIn } = useAuth();
+  const { signIn, resetPassword } = useAuth();
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -38,6 +38,27 @@ const LoginScreen = ({ navigation }) => {
       await signIn(email, password);
     } catch (error) {
       Alert.alert('Error', error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    if (!email) {
+      Alert.alert('Error', 'Please enter your email address first');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await resetPassword(email);
+      Alert.alert(
+        'Password Reset Sent',
+        'A password reset link has been sent to your email address. Please check your inbox and follow the instructions to reset your password.',
+        [{ text: 'OK' }]
+      );
+    } catch (error) {
+      Alert.alert('Error', error.message || 'Failed to send password reset email');
     } finally {
       setLoading(false);
     }
@@ -167,6 +188,14 @@ const LoginScreen = ({ navigation }) => {
                 />
               </TouchableOpacity>
             </View>
+
+            <TouchableOpacity
+              style={styles.forgotPasswordLink}
+              onPress={handleForgotPassword}
+              disabled={loading}
+            >
+              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+            </TouchableOpacity>
 
             <TouchableOpacity
               style={[styles.button, loading && styles.buttonDisabled]}
@@ -402,6 +431,17 @@ const styles = StyleSheet.create({
   },
   eyeIcon: {
     padding: SIZES.base,
+  },
+  forgotPasswordLink: {
+    alignSelf: 'flex-end',
+    marginTop: SIZES.base,
+    marginBottom: SIZES.padding,
+  },
+  forgotPasswordText: {
+    ...FONTS.body3,
+    color: COLORS.adminPrimary,
+    fontSize: 14,
+    fontWeight: '600',
   },
   button: {
     backgroundColor: COLORS.adminPrimary,

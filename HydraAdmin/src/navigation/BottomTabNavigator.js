@@ -4,6 +4,8 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import DashboardScreen from '../screens/dashboard/DashboardScreen';
 import UsersScreen from '../screens/users/UsersScreen';
 import PotsScreen from '../screens/pots/PotsScreen';
+import PlantsScreen from '../screens/plants/PlantsScreen';
+import SoilTypesScreen from '../screens/soils/SoilTypesScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 import { COLORS } from '../constants/theme';
 
@@ -51,12 +53,22 @@ const BottomTabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="PotsTab"
-        component={PotsScreen}
+        name="PlantsTab"
+        component={PlantsScreen}
         options={{
-          tabBarLabel: 'Pots',
+          tabBarLabel: 'Plants',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="flower" size={size} color={color} />
+            <Icon name="leaf" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="SoilTypesTab"
+        component={SoilTypesScreen}
+        options={{
+          tabBarLabel: 'Soil Types',
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="earth" size={size} color={color} />
           ),
         }}
       />

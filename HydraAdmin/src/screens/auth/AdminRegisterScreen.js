@@ -27,30 +27,21 @@ const AdminRegisterScreen = () => {
   const { signIn, user: currentAdmin } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [adminCode, setAdminCode] = useState('');
+  const [fullName, setFullName] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [adminPassword, setAdminPassword] = useState('');
-  const [adminPasswordError, setAdminPasswordError] = useState('');
 
   const handleRegister = async () => {
     try {
       setError('');
-      setAdminPasswordError('');
       setLoading(true);
 
       // Basic validation
-      if (!email || !password || !confirmPassword || !displayName) {
+      if (!email || !password || !fullName || !displayName) {
         setError('All fields are required');
-        setLoading(false);
-        return;
-      }
-      if (password !== confirmPassword) {
-        setError('Passwords do not match');
         setLoading(false);
         return;
       }
@@ -64,56 +55,37 @@ const AdminRegisterScreen = () => {
         setLoading(false);
         return;
       }
-      if (!adminPassword) {
-        setAdminPasswordError('Please enter your password to confirm.');
-        setLoading(false);
-        return;
-      }
-      setAdminPasswordError('');
-      // Store current admin credentials
-      const adminEmail = currentAdmin?.email;
-      const adminPass = adminPassword;
-      if (!adminEmail || !adminPass) {
-        setAdminPasswordError('Missing admin credentials.');
-        setLoading(false);
-        return;
-      }
-      // Create the user account (this will switch session)
+      // Create the user account
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       // Create the admin document in Firestore
       await setDoc(doc(firestore, 'admins', user.uid), {
         email: email,
+        fullName: fullName,
         displayName: displayName,
         role: 'admin',
         createdAt: new Date().toISOString(),
         adminCode: adminCode
       });
-      // Restore admin session
-      await signInWithEmailAndPassword(auth, adminEmail, adminPass);
-      Alert.alert('Success', 'Admin registered successfully', [
+      
+      // The user is now automatically logged in due to createUserWithEmailAndPassword
+      // The AuthContext will handle the navigation to the main app
+      Alert.alert('Success', 'Admin registered successfully! You are now logged in.', [
         {
           text: 'OK',
           onPress: () => {
             setEmail('');
             setPassword('');
-            setConfirmPassword('');
             setAdminCode('');
+            setFullName('');
             setDisplayName('');
-            setAdminPassword('');
-            setAdminPasswordError('');
-            navigation.goBack();
+            // No navigation needed - AuthContext will handle it
           },
         },
       ]);
     } catch (error) {
-      if (error.code === 'auth/wrong-password') {
-        setAdminPasswordError('Incorrect admin password.');
-      } else {
-        setAdminPasswordError('');
-        console.error('[HYDRA-ADMIN] Registration error:', error);
-        setError(error.message || 'Failed to register');
-      }
+      console.error('[HYDRA-ADMIN] Registration error:', error);
+      setError(error.message || 'Failed to register');
     } finally {
       setLoading(false);
     }
@@ -171,6 +143,21 @@ const AdminRegisterScreen = () => {
           </View>
 
           <View style={styles.inputGroup}>
+            <Text style={styles.inputLabel}>Full Name</Text>
+            <View style={styles.inputContainer}>
+              <Icon name="account-circle" size={20} color={COLORS.gray} style={styles.inputIcon} />
+              <TextInput
+                style={styles.input}
+                placeholder="Enter full name"
+                placeholderTextColor={COLORS.gray}
+                value={fullName}
+                onChangeText={setFullName}
+                autoCapitalize="words"
+              />
+            </View>
+          </View>
+
+          <View style={styles.inputGroup}>
             <Text style={styles.inputLabel}>Display Name</Text>
             <View style={styles.inputContainer}>
               <Icon name="account" size={20} color={COLORS.gray} style={styles.inputIcon} />
@@ -209,29 +196,6 @@ const AdminRegisterScreen = () => {
             </View>
           </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.inputLabel}>Confirm Password</Text>
-            <View style={styles.inputContainer}>
-              <Icon name="lock-check" size={20} color={COLORS.gray} style={styles.inputIcon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Confirm password"
-                placeholderTextColor={COLORS.gray}
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry={!showConfirmPassword}
-              />
-              <TouchableOpacity
-                onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                style={styles.eyeIcon}>
-                <Icon
-                  name={showConfirmPassword ? 'eye-off' : 'eye'}
-                  size={20}
-                  color={COLORS.gray}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.inputLabel}>Admin Code</Text>
@@ -249,24 +213,6 @@ const AdminRegisterScreen = () => {
             </View>
           </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.inputLabel}>Your Password (for confirmation)</Text>
-            <View style={styles.inputContainer}>
-              <Icon name="lock-alert" size={20} color={COLORS.gray} style={styles.inputIcon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Enter your password"
-                placeholderTextColor={COLORS.gray}
-                value={adminPassword}
-                onChangeText={setAdminPassword}
-                secureTextEntry
-                editable={!loading}
-              />
-            </View>
-            {adminPasswordError ? (
-              <Text style={styles.errorText}>{adminPasswordError}</Text>
-            ) : null}
-          </View>
         </View>
       </ScrollView>
 

@@ -19,6 +19,19 @@ import UserManagement from '../screens/admin/UserManagement';
 import AdminHelp from '../screens/admin/AdminHelp';
 import AdminDocumentation from '../screens/admin/AdminDocumentation';
 
+// Plant Management Screens
+import AddPlantScreen from '../screens/plants/AddPlantScreen';
+import EditPlantScreen from '../screens/plants/EditPlantScreen';
+import PlantDetailsScreen from '../screens/plants/PlantDetailsScreen';
+
+// Soil Type Management Screens
+import AddSoilTypeScreen from '../screens/soils/AddSoilTypeScreen';
+import EditSoilTypeScreen from '../screens/soils/EditSoilTypeScreen';
+import SoilTypeDetailsScreen from '../screens/soils/SoilTypeDetailsScreen';
+
+// CSV Upload Screen
+import CSVUploadScreen from '../screens/upload/CSVUploadScreen';
+
 const Stack = createNativeStackNavigator();
 
 const AppNavigator = () => {
@@ -45,6 +58,21 @@ const AppNavigator = () => {
         // App Stack
         <>
           <Stack.Screen name="MainTabs" component={BottomTabNavigator} />
+          
+          {/* Plant Management Screens */}
+          <Stack.Screen name="AddPlant" component={AddPlantScreen} />
+          <Stack.Screen name="EditPlant" component={EditPlantScreen} />
+          <Stack.Screen name="PlantDetails" component={PlantDetailsScreen} />
+          
+          {/* Soil Type Management Screens */}
+          <Stack.Screen name="AddSoilType" component={AddSoilTypeScreen} />
+          <Stack.Screen name="EditSoilType" component={EditSoilTypeScreen} />
+          <Stack.Screen name="SoilTypeDetails" component={SoilTypeDetailsScreen} />
+          
+          {/* CSV Upload Screen */}
+          <Stack.Screen name="CSVUpload" component={CSVUploadScreen} />
+          
+          {/* Admin Screens */}
           <Stack.Screen name="AdminPermissions" component={AdminPermissions} />
           <Stack.Screen name="SystemAnalytics" component={SystemAnalytics} />
           <Stack.Screen name="HelpCenter" component={HelpCenter} />

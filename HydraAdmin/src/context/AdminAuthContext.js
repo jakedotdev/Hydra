@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
 import { ADMIN_ROLES } from '../constants/theme';
 import { auth, firestore } from '../config/firebase';
-import { onAuthStateChanged, signOut as firebaseSignOut, signInWithEmailAndPassword } from 'firebase/auth';
+import { onAuthStateChanged, signOut as firebaseSignOut, signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
 import { doc, getDoc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore';
 import { getUser } from '../api/services/userService';
 
@@ -184,6 +184,22 @@ export const AdminAuthProvider = ({ children }) => {
     return rolePermissions.includes(permission);
   };
 
+  const resetPassword = async (email) => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      await sendPasswordResetEmail(auth, email);
+      return true;
+    } catch (err) {
+      console.error('[HYDRA-ADMIN] Password reset error:', err);
+      setError(err);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -201,6 +217,7 @@ export const AdminAuthProvider = ({ children }) => {
     signOut,
     hasRole,
     hasPermission,
+    resetPassword,
     refreshUserData: () => user && refreshUserData(user)
   };
 

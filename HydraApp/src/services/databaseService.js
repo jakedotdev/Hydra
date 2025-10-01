@@ -854,6 +854,30 @@ export const updateLastIntervalWatering = async (userId, plantId) => {
 };
 
 /**
+ * Update user's last activity timestamp
+ * @param {string} userId - The ID of the user
+ * @returns {Promise} - Promise that resolves when the operation is complete
+ */
+export const updateUserActivity = async (userId) => {
+  try {
+    if (!userId) {
+      console.warn('No userId provided for activity update');
+      return;
+    }
+
+    const userDoc = doc(firestore, 'users', userId);
+    await setDoc(userDoc, {
+      lastActivity: new Date().toISOString(),
+    }, { merge: true });
+
+    console.log('[ACTIVITY] User activity updated for:', userId);
+  } catch (error) {
+    console.error('Error updating user activity:', error);
+    // Don't throw error to avoid disrupting user experience
+  }
+};
+
+/**
  * Get count of active pumps (currently watering)
  * @returns {Promise<number>} - Promise that resolves with the number of active pumps
  */

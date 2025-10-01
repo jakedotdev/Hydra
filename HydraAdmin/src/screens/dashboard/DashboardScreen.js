@@ -186,10 +186,25 @@ const DashboardScreen = ({ navigation }) => {
           return !data.role || data.role.toLowerCase() !== 'admin';
         }).length;
 
-        // Count online users (for now, just count all non-admin users since lastActivity might not exist)
+        // Count online users based on lastActivity (within last 5 minutes)
+        const now = new Date();
+        const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000); // 5 minutes ago
+        
         const onlineUsers = usersSnapshot.docs.filter(doc => {
           const data = doc.data();
-          return (!data.role || data.role.toLowerCase() !== 'admin');
+          // Skip admin users
+          if (data.role && data.role.toLowerCase() === 'admin') {
+            return false;
+          }
+          
+          // Check if user has lastActivity and it's within the last 5 minutes
+          if (data.lastActivity) {
+            const lastActivity = new Date(data.lastActivity);
+            return lastActivity >= fiveMinutesAgo;
+          }
+          
+          // If no lastActivity field, consider them offline
+          return false;
         }).length;
 
         newStats.totalUsers = totalRegularUsers;
@@ -349,7 +364,7 @@ const DashboardScreen = ({ navigation }) => {
     }
   }, []);
 
-  // Simplified useEffect - load data once on mount
+  // Load data on mount and set up periodic refresh for online users
   useEffect(() => {
     console.log('[HYDRA-ADMIN] Dashboard mounting...');
     
@@ -378,8 +393,15 @@ const DashboardScreen = ({ navigation }) => {
 
     loadInitialData();
 
+    // Set up periodic refresh for online user count (every minute)
+    const refreshInterval = setInterval(() => {
+      console.log('[HYDRA-ADMIN] Refreshing online user count...');
+      loadStats(); // This will update the online user count
+    }, 60000); // 60 seconds
+
     return () => {
       clearTimeout(loadingTimeout);
+      clearInterval(refreshInterval);
     };
   }, []); // Empty dependency array - only run once on mount
 
